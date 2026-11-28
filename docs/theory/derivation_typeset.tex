@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{cancel}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\renewcommand{\CancelColor}{\color{red}}
+\newcommand{\xh}{\hat{\mathbf{x}}}
+\newcommand{\yh}{\hat{\mathbf{y}}}
+\newcommand{\rh}{\hat{\mathbf{r}}}
+\newcommand{\thh}{\hat{\boldsymbol{\theta}}}
+\newcommand{\note}[1]{\par\smallskip\noindent\fbox{\parbox{0.94\linewidth}{\small\textbf{Transcriber's note.} #1}}\par\smallskip}
+
+\title{Simple Pendulum --- Derivation of the Equation of Motion\\and the Tension Function}
+\author{Typeset transcription of the handwritten derivation\\(\texttt{derivation\_handwritten.pdf})}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This document is a faithful typeset transcription of the one-page handwritten derivation
+included in this repository. It contains exactly the steps, equations and notation of the original;
+nothing was shortened, changed or added. Items that are not fully legible are marked in
+\textbf{Transcriber's notes}.
+
+\section{Setup and notation}
+
+A point mass $m$ hangs from a string of length $\ell$ attached at the origin. The angle $\theta$ is
+measured from the downward vertical. The forces on the mass are gravity, $-mg\,\yh$, and the string
+tension, $-T\,\rh$. Figure~\ref{fig:diagram} is the
+original hand-drawn sketch.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[height=8.5cm]{figures/diagram_from_handwritten.png}
+  \caption{The original hand-drawn diagram (cropped from the handwritten PDF, unmodified).}
+  \label{fig:diagram}
+\end{figure}
+
+\note{The handwriting writes the mass sometimes as $m$ and sometimes as $M$ (e.g.\ in the final
+boxed formula). They denote the same quantity; this transcription uses $m$ throughout. The small
+dash mark next to the $\thh$ vector at the top of the sketch is not labelled in the original and is
+not interpreted here.}
+
+Unit vectors, as given in the original:
+\begin{align}
+  \rh      &= \sin\theta\,\xh - \cos\theta\,\yh, \\
+  \thh      &= \cos\theta\,\xh + \sin\theta\,\yh, \\
+  \yh      &= -\cos\theta\,\rh + \sin\theta\,\thh.
+\end{align}
+
+\section{Derivation}
+
+Newton's second law:
+\begin{equation}
+  \sum \vec F = -mg\,\yh - T\,\rh = m\,\ddot{\vec r}(t).
+\end{equation}
+
+Expanding in the $(\rh,\thh)$ basis:
+\begin{equation}
+  \sum \vec F = mg\cos\theta\,\rh - mg\sin\theta\,\thh - T\,\rh
+  = m\left(\cancel{\ddot r} - r\dot\theta^{2}\right)\rh
+  + m\left(\cancel{2\dot r}\,\dot\theta + r\ddot\theta\right)\thh .
+\end{equation}
+The terms $\ddot r$ and $2\dot r$ are struck through in red in the original, followed by:
+\begin{equation}
+  r(t) = \ell \;\Rightarrow\; \dot r = \ddot r = 0 .
+\end{equation}
+
+Therefore
+\begin{equation}
+  \sum \vec F = mg\cos\theta\,\rh - mg\sin\theta\,\thh - T\,\rh
+  = -m\ell\dot\theta^{2}\,\rh + m\ell\ddot\theta\,\thh .
+\end{equation}
+
+The $\rh$ and $\thh$ components give:
+\begin{align}
+  mg\cos\theta - T &= -m\ell\dot\theta^{2}, \\
+  -\cancel{m}\,g\sin\theta &= \cancel{m}\,\ell\ddot\theta .
+\end{align}
+(In the original the mass $m$ is struck through on both sides of the second equation, i.e.\ it
+cancels.)
+
+\note{In the handwritten line corresponding to the last equation, the symbol on the right-hand side
+looks like $\dot\theta$ with a prime or a second dot. It is read here as $\ddot\theta$, which is
+what the boxed result immediately below requires. This reading is an interpretation of the handwriting.}
+
+\section{Results (boxed in the original)}
+
+\begin{equation}
+  \boxed{\;\ddot\theta = -\frac{g}{\ell}\sin\theta\;}
+  \qquad\longleftarrow\ \text{``The equation of motion''}
+\end{equation}
+
+\begin{equation}
+  \boxed{\;T = m\left(g\cos\theta + \ell\dot\theta^{2}\right)\;}
+  \qquad\longleftarrow\ \text{``The Tension function''}
+\end{equation}
+
+\end{document}

@@ -1,0 +1,22 @@
+============================================================
+Verification checks
+============================================================
+[Energy] maximum relative drift: 6.55e-11
+[Period] numerical = 2.0409898895 s | elliptic = 2.0409898895 s | small-angle = 2.006067 s
+         relative error numerical/elliptic: 6.04e-12
+         nonlinear correction vs small-angle: 1.74%
+[Tension] at turning point: closed form = 8.495709 N | numerical (t=0) = 8.495709 N
+          at bottom: closed form = 12.438582 N | numerical = 12.438582 N (theta=-3.6e-05)
+          weight mg = 9.8100 N  (at the bottom T > mg, as required)
+          max|T(numerical) - mg(3cos(theta)-2cos(theta0))| = 1.11e-09 N
+[Convergence] max theta error vs reference solution (rtol=1e-13):
+          rtol=1e-04: 1.19e-04 rad
+          rtol=1e-06: 1.78e-06 rad
+          rtol=1e-08: 1.35e-08 rad
+          rtol=1e-10: 1.60e-10 rad
+[Method comparison] max theta error (rtol=1e-8):
+          RK45   : 1.35e-08 rad
+          DOP853 : 1.35e-08 rad
+          Radau  : 8.44e-10 rad
+[Small angle] max|theta_numerical - theta_linear| over 6 s: 0.156 rad
+============================================================
