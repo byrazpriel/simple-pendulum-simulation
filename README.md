@@ -123,3 +123,7 @@ simple-pendulum-simulation/
 
 - Point mass, massless inextensible string, no friction or air resistance.
 - The animation is computed in advance on a fixed time grid and then played back.
+
+## Notes
+
+The LaTeX derivation was converted from my handwritten derivation to LaTeX using Claude, so it may have mistakes.
